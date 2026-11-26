@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetWatch Smart Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/smart_home.css') }}">
+    <script src="{{ url_for('static', filename='js/smart_home.js') }}" defer></script>
+</head>
+<body>
+    <main class="app">
+        <header>
+            <div>
+                <h1>NetWatch</h1>
+                <p>Smart Home Control</p>
+            </div>
+            <span class="status">Simulation Mode</span>
+        </header>
+
+        <section class="card">
+            <h2>Water Tank Monitor</h2>
+            <div class="tank">
+                <div class="water" id="water"></div>
+                <span id="waterLevel">35%</span>
+            </div>
+            <p id="tankStatus">Water Level: Normal</p>
+        </section>
+
+        <section class="card">
+            <h2>Water Pump Control</h2>
+            <p>Pump Status: <strong id="pumpStatus">OFF</strong></p>
+            <div class="buttons">
+                <button id="pumpOn">Turn ON</button>
+                <button id="pumpOff">Turn OFF</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Control Mode</h2>
+            <label>
+                <input type="checkbox" id="autoMode">
+                Automatic Water Filling
+            </label>
+            <p class="hint">Auto ON at 20%, Auto OFF at 90%.</p>
+        </section>
+
+        <section class="card">
+            <h2>Simulation Controls</h2>
+            <label for="levelSlider">Simulated water level</label>
+            <input type="range" id="levelSlider" min="0" max="100" value="35">
+            <p class="hint">Use this slider to test the water sensor.</p>
+        </section>
+
+        <section class="card">
+            <h2>Alerts</h2>
+            <p id="alertMessage">No active alerts</p>
+        </section>
+    </main>
+</body>
+</html>

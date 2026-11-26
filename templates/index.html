@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NetWatch | Network Monitoring</title>
+
+    <link rel="icon" type="image/png" href="/static/images/logo.jpg">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo-section">
+            <div class="logo-icon">N</div>
+            <div>
+                <h2>NetWatch</h2>
+                <p>NETWORK MONITORING</p>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="devices">
+                <span>▤</span> Devices
+            </a>
+
+            <a href="#" class="nav-link" data-page="alerts">
+                <span>♧</span> Alerts
+            </a>
+
+            <a href="#" class="nav-link" data-page="reports">
+                <span>▥</span> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Active
+            </div>
+            <p>NetWatch v1.0.0</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p id="pageSubtitle">Monitor your network at a glance</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="profile">N</div>
+            </div>
+
+        </header>
+
+
+        <section class="dashboard-content">
+
+
+            <!-- DASHBOARD PAGE -->
+            <div class="page-section" id="dashboardPage">
+
+                <div class="welcome-section">
+                    <div>
+                        <h1>Welcome to NetWatch</h1>
+                        <p>Here's what's happening with your network today.</p>
+                    </div>
+
+                    <div class="live-status">
+                        <span class="status-dot"></span>
+                        Live Monitoring
+                    </div>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Devices</span>
+                            <div class="stat-icon blue">▤</div>
+                        </div>
+                        <h2 id="total">0</h2>
+                        <p>Registered devices</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Online Devices</span>
+                            <div class="stat-icon green">✓</div>
+                        </div>
+                        <h2 id="online">0</h2>
+                        <p>Currently active</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Offline Devices</span>
+                            <div class="stat-icon red">!</div>
+                        </div>
+                        <h2 id="offline">0</h2>
+                        <p>Need attention</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Average Latency</span>
+                            <div class="stat-icon purple">⌁</div>
+                        </div>
+                        <h2 id="average">0 ms</h2>
+                        <p>Network response time</p>
+                    </div>
+
+                </div>
+
+
+                <!-- MONITORING CONTROLS -->
+                <section class="content-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Monitoring Controls</h2>
+                            <p>Manage automatic network monitoring</p>
+                        </div>
+                    </div>
+
+                    <div class="control-buttons">
+
+                        <button class="primary-btn"
+                            id="startBtn"
+                            onclick="startMonitoring()">
+                            ▶ Start Monitoring
+                        </button>
+
+                        <button class="danger-btn"
+                            id="stopBtn"
+                            onclick="stopMonitoring()"
+                            disabled>
+                            ■ Stop Monitoring
+                        </button>
+
+                        <button class="secondary-btn"
+                            onclick="monitorDevices()">
+                            ↻ Refresh Now
+                        </button>
+
+                    </div>
+
+                    <p id="monitorStatus" class="monitor-status">
+                        Monitoring Status: Stopped
+                    </p>
+
+                    <p id="lastUpdated" class="last-updated">
+                        Last updated: Not yet
+                    </p>
+
+                </section>
+
+            </div>
+
+
+            <!-- DEVICES PAGE -->
+            <div class="page-section" id="devicesPage" hidden>
+
+                <div class="welcome-section">
+                    <div>
+                        <h1>Device Management</h1>
+                        <p>Manage and monitor your registered network devices.</p>
+                    </div>
+                </div>
+
+
+                <!-- LIVE DEVICE MONITORING -->
+                <section class="content-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Device Monitoring</h2>
+                            <p>Current status of registered devices</p>
+                        </div>
+
+                        <button class="secondary-btn"
+                            onclick="monitorDevices()">
+                            ↻ Refresh Devices
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>DEVICE NAME</th>
+                                    <th>DEVICE TYPE</th>
+                                    <th>IP ADDRESS</th>
+                                    <th>STATUS</th>
+                                    <th>LATENCY</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="deviceTable">
+                                <tr>
+                                    <td colspan="5">
+                                        Click Refresh Devices to monitor devices.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ADD NEW DEVICE -->
+                <section class="content-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Add New Device</h2>
+                            <p>Register a new network device</p>
+                        </div>
+                    </div>
+
+                    <form action="/add_device"
+                        method="POST"
+                        class="device-form"
+                        id="addDeviceForm">
+
+                        <div class="form-group">
+
+                            <label for="deviceName">Device Name</label>
+
+                            <input
+                                type="text"
+                                id="deviceName"
+                                name="name"
+                                placeholder="Example: Main Router"
+                                maxlength="100"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="deviceType">Device Type</label>
+
+                            <select
+                                id="deviceType"
+                                name="device_type"
+                                required>
+
+                                <option value="Router">Router</option>
+                                <option value="Switch">Switch</option>
+                                <option value="PC" selected>PC</option>
+                                <option value="Server">Server</option>
+                                <option value="Other">Other</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="deviceIP">IP Address</label>
+
+                            <input
+                                type="text"
+                                id="deviceIP"
+                                name="ip"
+                                placeholder="192.168.10.1"
+                                required>
+
+                        </div>
+
+
+                        <button type="submit" class="primary-btn">
+                            + Add Device
+                        </button>
+
+                    </form>
+
+
+                    {% if message %}
+                    <p class="message">{{ message }}</p>
+                    {% endif %}
+
+                </section>
+
+
+                <!-- REGISTERED DEVICES -->
+                <section class="content-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Registered Devices</h2>
+                            <p>All devices saved in NetWatch</p>
+                        </div>
+                    </div>
+
+
+                    <!-- DEVICE SEARCH -->
+                    <div class="form-group device-search">
+
+                        <label for="deviceSearch">Search Devices</label>
+
+                        <input
+                            type="text"
+                            id="deviceSearch"
+                            placeholder="Search by name, IP or device type...">
+
+                    </div>
+
+
+                    <!-- DEVICE TABLE -->
+                    <div class="table-wrapper management-table">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>DEVICE NAME</th>
+                                    <th>DEVICE TYPE</th>
+                                    <th>IP ADDRESS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+
+                            <tbody id="registeredDevicesTable">
+
+                                {% for device in devices %}
+
+                                <tr class="registered-device-row">
+
+                                    <td>{{ device.name }}</td>
+
+                                    <td>{{ device.device_type }}</td>
+
+                                    <td>{{ device.ip }}</td>
+
+                                    <td>
+
+                                        <div class="control-buttons">
+
+                                            <button
+                                                type="button"
+                                                class="edit-btn"
+                                                data-id="{{ device.id }}"
+                                                data-name="{{ device.name }}"
+                                                data-ip="{{ device.ip }}"
+                                                data-type="{{ device.device_type }}"
+                                                onclick="openEditDevice(this)">
+
+                                                Edit
+
+                                            </button>
+
+
+                                            <form
+                                                method="POST"
+                                                action="/delete_device/{{ device.id }}"
+                                                onsubmit="return confirm('Remove this device?')">
+
+                                                <button
+                                                    type="submit"
+                                                    class="delete-btn">
+
+                                                    Delete
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                                {% else %}
+
+                                <tr>
+                                    <td colspan="4">No devices registered.</td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EDIT DEVICE MODAL -->
+                <div class="modal" id="editDeviceModal" hidden>
+
+                    <div class="modal-content">
+
+                        <div class="section-heading">
+
+                            <h2>Edit Device</h2>
+
+                            <button
+                                type="button"
+                                class="modal-close"
+                                onclick="closeEditDevice()">
+                                ×
+                            </button>
+
+                        </div>
+
+
+                        <form id="editDeviceForm" method="POST">
+
+                            <div class="form-group">
+
+                                <label for="editName">Device Name</label>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    id="editName"
+                                    maxlength="100"
+                                    required>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="editType">Device Type</label>
+
+                                <select name="device_type" id="editType">
+
+                                    <option value="Router">Router</option>
+                                    <option value="Switch">Switch</option>
+                                    <option value="PC">PC</option>
+                                    <option value="Server">Server</option>
+                                    <option value="Other">Other</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="editIP">IP Address</label>
+
+                                <input
+                                    type="text"
+                                    name="ip"
+                                    id="editIP"
+                                    required>
+
+                            </div>
+
+
+                            <div class="control-buttons">
+
+                                <button
+                                    type="submit"
+                                    class="primary-btn">
+                                    Save Changes
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="secondary-btn"
+                                    onclick="closeEditDevice()">
+                                    Cancel
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ALERTS PAGE -->
+            <div class="page-section" id="alertsPage" hidden>
+
+                <div class="welcome-section">
+
+                    <div>
+                        <h1>Network Alerts</h1>
+                        <p>Monitor network issues and device recovery notifications.</p>
+                    </div>
+
+                </div>
+
+
+                <section class="content-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Alert History</h2>
+                            <p>Latest network notifications</p>
+                        </div>
+
+                        <button
+                            class="secondary-btn"
+                            onclick="loadAlerts()">
+
+                            ↻ Refresh Alerts
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>DEVICE NAME</th>
+                                    <th>IP ADDRESS</th>
+                                    <th>ALERT TYPE</th>
+                                    <th>MESSAGE</th>
+                                    <th>DATE & TIME</th>
+                                </tr>
+                            </thead>
+
+
+                            <tbody id="alertsTable">
+
+                                <tr>
+                                    <td colspan="5">Loading alerts...</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- REPORTS PAGE -->
+            <div class="page-section" id="reportsPage" hidden>
+
+                <div class="welcome-section">
+
+                    <div>
+                        <h1>Network Reports</h1>
+                        <p>View network monitoring statistics and reports.</p>
+                    </div>
+
+                </div>
+
+
+                <section class="content-card">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>Monitoring Reports</h2>
+                            <p>Network performance statistics</p>
+                        </div>
+
+                        <button
+                            class="secondary-btn"
+                            onclick="loadReports()">
+
+                            ↻ Refresh Reports
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- REPORT STATISTICS -->
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Checks</span>
+                            </div>
+                            <h2 id="reportTotal">0</h2>
+                        </div>
+
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Online Checks</span>
+                            </div>
+                            <h2 id="reportOnline">0</h2>
+                        </div>
+
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Offline Checks</span>
+                            </div>
+                            <h2 id="reportOffline">0</h2>
+                        </div>
+
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Availability</span>
+                            </div>
+                            <h2 id="reportAvailability">0%</h2>
+                        </div>
+
+                    </div>
+
+
+                    <!-- DEVICE REPORT TABLE -->
+                    <h3>Device Reports</h3>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>DEVICE NAME</th>
+                                    <th>IP ADDRESS</th>
+                                    <th>TOTAL CHECKS</th>
+                                    <th>ONLINE</th>
+                                    <th>OFFLINE</th>
+                                    <th>LAST CHECKED</th>
+                                </tr>
+                            </thead>
+
+
+                            <tbody id="reportsTable">
+
+                                <tr>
+                                    <td colspan="6">
+                                        Click Refresh Reports to load data.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>
